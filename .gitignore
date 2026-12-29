@@ -1,0 +1,40 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments and IDE
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+voice_settings.json
+
+# Personal data
+known_faces/
+Nishant.jpg
+spidy_memory.json
+spidy_conversations.sqlite3
+spidy_vision_capture.jpg
+
+# Backups
+codex_backup_*/
+*_backup*.py
+gui_backup*.py
+README_UPGRADE.md
+
+# Large AI models
+models/
+*.gguf
+*.safetensors
+*.caffemodel
+*.task
+
+# Temporary files
+*.log
+*.tmp
