@@ -1,3 +1,4 @@
+
 import os
 import re
 import queue
@@ -6,6 +7,18 @@ import time
 import math
 import tkinter as tk
 from tkinter import messagebox, ttk
+
+import psutil
+
+try:
+    from emotion_engine import analyze_emotion
+    EMOTION_AVAILABLE = True
+    EMOTION_ERROR = ""
+except Exception as exc:
+    analyze_emotion = None
+    EMOTION_AVAILABLE = False
+    EMOTION_ERROR = str(exc)
+
 
 import psutil
 
@@ -1400,7 +1413,17 @@ class SpidyGUI:
             if result is None:
                 result = "Command completed."
 
-            self.events.put(("command_done", str(result)))
+            # Emotion analysis is optional: it must never interrupt Spidy's reply.
+            emotion_data = None
+            if EMOTION_AVAILABLE and callable(analyze_emotion):
+                try:
+                    candidate = analyze_emotion(str(command))
+                    if isinstance(candidate, dict) and candidate.get("success"):
+                        emotion_data = candidate
+                except Exception as emotion_exc:
+                    print("[EMOTION] Analysis skipped:", emotion_exc)
+
+            self.events.put(("command_done", (str(result), emotion_data)))
 
         except Exception as exc:
             self.events.put(("command_error", str(exc)))
@@ -2423,14 +2446,39 @@ class SpidyGUI:
 
                 elif event == "command_done":
                     self.busy = False
-                    self.add_chat("Spidy", payload)
+
+                    # Accept the older string payload too, for compatibility.
+                    if isinstance(payload, tuple) and len(payload) == 2:
+                        response, emotion_data = payload
+                    else:
+                        response, emotion_data = str(payload), None
+
+                    response = str(response)
+                    self.add_chat("Spidy", response)
                     self.set_status("READY")
                     self.finish_vision_analysis()
 
-                    if self.voice_enabled and payload:
+                    if isinstance(emotion_data, dict) and emotion_data.get("success"):
+                        emotion = str(emotion_data.get("emotion", "neutral")).upper()
+                        sticker = str(emotion_data.get("sticker", ""))
+                        intensity = str(emotion_data.get("intensity", "unknown")).upper()
+                        confidence = emotion_data.get("confidence")
+                        try:
+                            confidence_text = f"{float(confidence):.0%}"
+                        except (TypeError, ValueError):
+                            confidence_text = "N/A"
+                        self.info_label.configure(
+                            text=(
+                                f"EMOTION: {emotion} {sticker}\n"
+                                f"INTENSITY: {intensity}  ·  CONFIDENCE: {confidence_text}"
+                            ),
+                            fg=ACCENT,
+                        )
+
+                    if self.voice_enabled and response:
                         threading.Thread(
                             target=self.safe_speak,
-                            args=(payload,),
+                            args=(response,),
                             daemon=True,
                         ).start()
 
