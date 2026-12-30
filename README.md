@@ -1,6 +1,6 @@
 ﻿# Spidy AI Assistant | Globex
 
-Spidy is a Python-based AI assistant developed as the Globex project. It combines local AI models, computer vision, voice interaction, memory management and a desktop GUI.
+Spidy is a Python-based personal AI assistant developed as the Globex project. It combines local AI models, computer vision, voice interaction, memory management, gesture recognition and an interactive desktop interface.
 
 ## Features
 
@@ -9,10 +9,29 @@ Spidy is a Python-based AI assistant developed as the Globex project. It combine
 - Windows-based voice output
 - Face detection and optional face recognition
 - Hand gesture recognition using MediaPipe
-- Computer vision
+- AI-powered visual analysis
 - AI memory management
 - Interactive desktop GUI
-- System information monitoring
+- CPU and RAM monitoring
+- Solar Hologram Battle Mode
+- Mouse, keyboard and hand-gesture interactions in Solar View
+
+## Solar Hologram Battle Mode
+
+Spidy includes an interactive, fullscreen 2.5D battle scene featuring:
+
+- Animated battle environment
+- AI-generated character and background assets
+- Gesture-controlled interaction
+- Camera-based hand tracking
+- Mouse and keyboard controls
+- Animated visual effects and energy effects
+
+Keyboard controls:
+- Arrow keys: Move the scene
+- Plus / Minus: Zoom
+- R: Reset view
+- Escape / F11: Close Solar View
 
 ## Technologies
 
@@ -58,7 +77,7 @@ ollama pull llama3.2
 ollama pull qwen2.5vl:3b
 ```
 
-## Run the application
+## Run the Application
 
 Graphical interface:
 
@@ -89,7 +108,7 @@ Spidy is an actively developed project. Some features require additional models,
 
 ## Author
 
-Nishant Sharma
+**Nishant Sharma**
 
 B.Tech Artificial Intelligence and Machine Learning
 
