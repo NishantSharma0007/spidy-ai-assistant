@@ -1,61 +1,146 @@
-﻿# Spidy AI Assistant | Globex
+﻿# SPIDY AI — Multimodal Personal Desktop AI Assistant
 
-Spidy is a Python-based personal AI assistant developed as the Globex project. It combines local AI models, computer vision, voice interaction, memory management, gesture recognition and an interactive desktop interface.
+**Project Name:** Globex
+**Developed by:** Nishant Sharma
 
-## Features
+Spidy AI is a Python-based personal desktop assistant designed to provide natural conversations, voice interaction, emotion analysis, memory management, computer vision and interactive desktop experiences.
 
-- AI conversations powered by Ollama
-- Voice input using SpeechRecognition
-- Windows-based voice output
-- Face detection and optional face recognition
-- Hand gesture recognition using MediaPipe
-- AI-powered visual analysis
-- AI memory management
-- Interactive desktop GUI
-- CPU and RAM monitoring
-- Solar Hologram Battle Mode
-- Mouse, keyboard and hand-gesture interactions in Solar View
+The project combines locally running AI models with Python-based modules to create an extensible personal assistant.
 
-## Solar Hologram Battle Mode
+## Project Overview
 
-Spidy includes an interactive, fullscreen 2.5D battle scene featuring:
+Traditional desktop assistants often provide limited interaction and lack integration between conversational AI, voice, memory and visual interaction.
 
-- Animated battle environment
-- AI-generated character and background assets
-- Gesture-controlled interaction
-- Camera-based hand tracking
-- Mouse and keyboard controls
-- Animated visual effects and energy effects
+Spidy aims to bring these capabilities together in one desktop application, allowing users to communicate naturally and interact with different assistant features through a graphical interface.
 
-Keyboard controls:
-- Arrow keys: Move the scene
-- Plus / Minus: Zoom
-- R: Reset view
-- Escape / F11: Close Solar View
+## Key Features
 
-## Technologies
+### 1. AI Conversations
+- Natural-language conversations using Ollama.
+- Llama 3.2 as the default conversational model.
+- Conversation history and contextual continuity.
+- English, Hindi and Hinglish understanding.
 
-- Python
-- OpenCV
-- MediaPipe
-- NumPy
-- Pillow
-- Ollama
-- SpeechRecognition
-- PyAudio
-- PyAutoGUI
-- Tkinter
+### 2. Emotion Detection
+- Text-based emotion analysis.
+- Detects supported emotional categories.
+- Provides feeling, intensity and confidence information.
+- Generates suggested responses and guidance.
+- Includes emotion-related visual elements.
 
-## Installation
+### 3. Voice Interaction
+- Speech recognition for voice input.
+- Text-to-speech output.
+- Voice selection and microphone configuration.
+- Voice interruption support.
+
+### 4. Memory Management
+- Stores supported user preferences and facts.
+- Conversation history management.
+- Relevant conversation retrieval.
+- Memory search and management functionality.
+
+### 5. Computer Vision
+- Camera-based visual interaction.
+- Face detection and optional face recognition.
+- Visual analysis capabilities.
+
+### 6. Gesture Recognition
+- Hand tracking using MediaPipe.
+- Gesture-based interaction.
+- Camera-based hand tracking support.
+
+### 7. Desktop System Monitoring
+- CPU usage monitoring.
+- RAM usage monitoring.
+- System information display.
+
+### 8. Solar Hologram Battle Mode
+- Interactive fullscreen 2.5D battle environment.
+- Animated characters and visual effects.
+- Camera-based gesture interaction.
+- Mouse and keyboard controls.
+
+## System Architecture
+
+```text
+                 SPIDY AI
+                    |
+             Tkinter GUI
+                    |
+               Main Controller
+                    |
+       +------------+------------+
+       |            |            |
+    AI Brain    Voice Engine  Emotion Engine
+       |            |            |
+     Ollama     Speech Input   Text Analysis
+   Llama 3.2    and Output
+       |
+ Conversation Store
+
+       Additional Modules
+       - Memory Management
+       - Computer Vision
+       - Face Recognition
+       - Gesture Recognition
+       - CPU/RAM Monitoring
+       - Solar Hologram
+```
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Core development |
+| Tkinter | Desktop GUI |
+| Ollama | Local AI runtime |
+| Llama 3.2 | Conversational AI |
+| OpenCV | Computer vision |
+| MediaPipe | Hand tracking |
+| NumPy | Numerical operations |
+| Pillow | Image processing |
+| SpeechRecognition | Voice input |
+| PyAudio | Audio input |
+| PyAutoGUI | Desktop interaction |
+| psutil | System monitoring |
+
+## Project Structure
+
+```text
+Globex/
+│
+├── main.py
+├── gui.py
+├── spidy_brain.py
+├── emotion_engine.py
+├── voice_engine.py
+├── memory_manager.py
+├── conversation_store.py
+├── face_identity.py
+├── spidy_face_recognition.py
+├── gesture_control.py
+├── hologram_gestures.py
+├── solar_hologram.py
+├── vision.py
+│
+├── face_detection_model/
+├── requirements.txt
+├── README.md
+│
+└── Project Assets/
+```
+
+## Installation Guide
 
 ### 1. Clone the repository
 
-```bash
+```powershell
 git clone https://github.com/NishantSharma0007/spidy-ai-assistant.git
 cd spidy-ai-assistant
 ```
 
-### 2. Create virtual environment
+### 2. Create a virtual environment
 
 ```powershell
 python -m venv .venv
@@ -65,51 +150,69 @@ python -m venv .venv
 ### 3. Install dependencies
 
 ```powershell
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Install Ollama models
+### 4. Install Ollama
 
-Install Ollama separately, start its service and run:
+Download and install Ollama from:
+
+https://ollama.com/
+
+Pull the required model:
 
 ```powershell
 ollama pull llama3.2
+```
+
+For visual analysis, install the additional model if required by your configuration:
+
+```powershell
 ollama pull qwen2.5vl:3b
 ```
 
-## Run the Application
+## How to Run
 
-Graphical interface:
+Start the graphical desktop application:
 
 ```powershell
 python gui.py
 ```
 
-Terminal interface:
+The application uses the configured Ollama service and installed dependencies.
 
-```powershell
-python main.py
-```
+## Privacy and Security
 
-## Model Requirements
+- Local AI inference is supported through Ollama.
+- Personal memory and conversation data are stored locally.
+- Personal face images and voice settings are not included in the repository.
+- Users should keep personal data and configuration files private.
+- Camera and microphone features require appropriate device permissions.
 
-- Ollama models must be installed separately.
-- Gesture Control downloads its MediaPipe hand model automatically.
-- Face recognition requires the Caffe face detection model.
-- Personal face images and local memory data are not included.
+## Future Scope
 
-## Privacy
-
-Personal photos, face data, voice settings and local memory files should remain on the user's machine.
+- Improved emotion recognition using trained machine-learning models.
+- More advanced contextual memory.
+- Enhanced multilingual voice interaction.
+- Improved computer vision and gesture control.
+- Additional desktop automation capabilities.
+- Better cross-platform compatibility.
 
 ## Project Status
 
-Spidy is an actively developed project. Some features require additional models, hardware permissions and Windows-specific configuration.
+Spidy AI is an actively developed project. Feature availability may depend on installed models, hardware, permissions and system configuration.
 
 ## Author
 
 **Nishant Sharma**
 
-B.Tech Artificial Intelligence and Machine Learning
+B.Tech — Artificial Intelligence and Machine Learning
 
 GitHub: https://github.com/NishantSharma0007
+
+Repository: https://github.com/NishantSharma0007/spidy-ai-assistant
+
+---
+
+*SPIDY AI — Your Personal Intelligent Desktop Assistant.*
